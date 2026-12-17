@@ -399,6 +399,8 @@ async function boot() {
   if (part[0]==='panel') {
     if (!configured) return access();
     const returned = new URLSearchParams(location.hash.slice(1));
+    const invite = returned.get('invitacion');
+    if (invite && /^[0-9a-f]{64}$/.test(invite)) sessionStorage.setItem('ranking-pending-invite',invite);
     if (returned.has('access_token')) {
       setSession({access_token:returned.get('access_token'),refresh_token:returned.get('refresh_token'),expires_at:Math.floor(Date.now()/1000)+Number(returned.get('expires_in')||3600)});
       history.replaceState(null,'',location.pathname+location.search);

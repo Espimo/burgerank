@@ -3,10 +3,10 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "rewrites": [
-    {"source": "/r/:slug", "destination": "/index.html"},
-    {"source": "/autor/:slug", "destination": "/index.html"},
-    {"source": "/demo/:slug", "destination": "/index.html"},
-    {"source": "/panel", "destination": "/index.html"}
+    {"source": "/r/:slug", "destination": "/"},
+    {"source": "/autor/:slug", "destination": "/"},
+    {"source": "/demo/:slug", "destination": "/"},
+    {"source": "/panel", "destination": "/"}
   ],
   "headers": [
     {"source": "/(.*)", "headers": [
